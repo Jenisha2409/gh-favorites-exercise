@@ -1,24 +1,39 @@
-name: My First Workflow
+
+name: GitHub Actions Module 4
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
-  
+
 jobs:
-  first-job:
+  test:
+    name: Test with Node.js ${{ matrix.node-version }}
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+
     steps:
-      - name: Print a message
-        run: echo "My first GitHub Actions workflow is running!"
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
 
       - name: Check Node.js Version
         run: node --version
 
       - name: Check npm Version
         run: npm --version
+
+      - name: Test Continue on Error
+        continue-on-error: true
+        run: exit 1
+
+      - name: Check Workflow Continuation
+        timeout-minutes: 1
+        run: echo "Workflow continued successfully!"
