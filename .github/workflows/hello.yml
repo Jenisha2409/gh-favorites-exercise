@@ -12,10 +12,13 @@ jobs:
       - name: Print a message
         run: echo "My first GitHub Actions workflow is running!"
 
-      - name: Test Continue on Error
-        continue-on-error: true
-        run: exit 1
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - name: Check Workflow Continuation
-        timeout-minutes: 1
-        run: echo "The workflow continued successfully!"
+      - name: Check Node.js Version
+        run: node --version
+
+      - name: Check npm Version
+        run: npm --version
