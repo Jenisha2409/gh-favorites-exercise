@@ -11,3 +11,11 @@ jobs:
     steps:
       - name: Print a message
         run: echo "My first GitHub Actions workflow is running!"
+
+      - name: Test Continue on Error
+        continue-on-error: true
+        run: exit 1
+
+      - name: Check Workflow Continuation
+        timeout-minutes: 1
+        run: echo "The workflow continued successfully!"
