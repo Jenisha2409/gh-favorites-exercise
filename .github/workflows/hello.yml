@@ -46,3 +46,20 @@ jobs:
       - name: Check Workflow Continuation
         timeout-minutes: 1
         run: echo "Workflow continued successfully!"
+
+  docker-test:
+    name: Run Job Inside Docker
+    runs-on: ubuntu-latest
+
+    container:
+      image: node:22
+
+    steps:
+      - name: Check Node Version
+        run: node --version
+
+      - name: Check Python Availability
+        run: |
+          apt-get update
+          apt-get install -y python3
+          python3 --version
