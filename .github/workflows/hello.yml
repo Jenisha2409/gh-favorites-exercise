@@ -1,0 +1,65 @@
+
+name: GitHub Actions Module 4
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+        os: [ubuntu-latest, windows-latest]
+
+        exclude:
+          - node-version: 20
+            os: windows-latest
+
+        include:
+          - node-version: 24
+            os: macos-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Check Node.js Version
+        run: node --version
+
+      - name: Check npm Version
+        run: npm --version
+
+      - name: Test Continue on Error
+        continue-on-error: true
+        run: exit 1
+
+      - name: Check Workflow Continuation
+        timeout-minutes: 1
+        run: echo "Workflow continued successfully!"
+
+  docker-test:
+    name: Run Job Inside Docker
+    runs-on: ubuntu-latest
+
+    container:
+      image: node:22
+
+    steps:
+      - name: Check Node Version
+        run: node --version
+
+      - name: Check Python Availability
+        run: |
+          apt-get update
+          apt-get install -y python3
+          python3 --version
